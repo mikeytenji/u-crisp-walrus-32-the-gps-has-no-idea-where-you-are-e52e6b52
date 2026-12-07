@@ -7,6 +7,10 @@ if (joke.length < 1 || joke.length > 200) {
   throw new Error("joke length out of range");
 }
 
+if (joke.trim().length < 1) {
+  throw new Error("joke is only white space");
+}
+
 const botDir = process.env.MAKEFUN_BOT_DIR || process.cwd();
 const outputDirEnv = process.env.MAKEFUN_OUTPUT_DIR;
 const outputDir = outputDirEnv && path.isAbsolute(outputDirEnv)
